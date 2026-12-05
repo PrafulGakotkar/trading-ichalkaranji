@@ -1,0 +1,294 @@
+/* Loaded last so Select2, Dropify, DataTables and page CSS stay dark. */
+html.dark-theme {
+    color-scheme: dark;
+    --bs-body-bg: #070d0e;
+    --bs-body-color: #e4e5e6;
+    --bs-border-color: rgba(255, 255, 255, 0.28);
+    --bs-secondary-bg: #12181a;
+    --bs-tertiary-bg: #1a2224;
+    --bs-emphasis-color: #f1f3f5;
+}
+
+html.dark-theme .form-control,
+html.dark-theme .form-select,
+html.dark-theme textarea,
+html.dark-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html.dark-theme select {
+    color: #e4e5e6;
+    background-color: #12181a;
+    border-color: rgba(255, 255, 255, 0.34);
+}
+
+html.dark-theme .form-control:focus,
+html.dark-theme .form-select:focus,
+html.dark-theme textarea:focus,
+html.dark-theme input:focus,
+html.dark-theme select:focus {
+    color: #e4e5e6;
+    background-color: #12181a;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+html.dark-theme input[type="file"],
+html.dark-theme input[type="file"].form-control {
+    color: #e4e5e6;
+    background-color: #12181a;
+    color-scheme: dark;
+}
+
+html.dark-theme input[type="file"]::file-selector-button,
+html.dark-theme input[type="file"]::-webkit-file-upload-button {
+    background-color: #2a3236;
+    color: #e4e5e6;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 0.35rem 0.75rem;
+    margin-right: 0.75rem;
+    border-radius: 0.25rem;
+}
+
+html.dark-theme .input-group-text {
+    background-color: #1a2224;
+    color: #d1d7de;
+    border-color: rgba(255, 255, 255, 0.34);
+}
+
+/* Select2 — default, bootstrap-5 and bootstrap4 */
+html.dark-theme .select2-container--default .select2-selection--single,
+html.dark-theme .select2-container--default .select2-selection--multiple,
+html.dark-theme .select2-container--bootstrap-5 .select2-selection,
+html.dark-theme .select2-container--bootstrap4 .select2-selection {
+    background-color: #12181a !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-container--default .select2-selection--single .select2-selection__rendered,
+html.dark-theme .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered,
+html.dark-theme .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-container--default .select2-selection--single .select2-selection__placeholder,
+html.dark-theme .select2-container--default .select2-selection--multiple .select2-search__field::placeholder {
+    color: rgba(228, 229, 230, 0.55) !important;
+}
+
+html.dark-theme .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #e4e5e6 transparent transparent transparent;
+}
+
+html.dark-theme .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: transparent transparent #e4e5e6 transparent;
+}
+
+html.dark-theme .select2-dropdown,
+html.dark-theme .select2-container--default .select2-dropdown,
+html.dark-theme .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: #12181a !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-search--dropdown .select2-search__field,
+html.dark-theme .select2-container--default .select2-search--dropdown .select2-search__field,
+html.dark-theme .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    background-color: #1a2224 !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-container--default .select2-search--inline .select2-search__field {
+    background: transparent !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-results__option {
+    color: #e4e5e6;
+    background-color: #12181a;
+}
+
+html.dark-theme .select2-container--default .select2-results__option--selected,
+html.dark-theme .select2-results__option[aria-selected="true"] {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+}
+
+html.dark-theme .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable,
+html.dark-theme .select2-results__option--highlighted {
+    background-color: #0d6efd !important;
+    color: #fff !important;
+}
+
+html.dark-theme .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: #2a3236 !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #c8c8c8 !important;
+}
+
+html.dark-theme .select2-container--default .select2-results__group {
+    color: #9aa4ad;
+    background: #1a2224;
+}
+
+/* Dropify / file widgets */
+html.dark-theme .dropify-wrapper {
+    background: #12181a !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    color: #e4e5e6 !important;
+}
+
+html.dark-theme .dropify-wrapper .dropify-message p,
+html.dark-theme .dropify-wrapper .dropify-message span.file-icon {
+    color: #c0c8d1 !important;
+}
+
+html.dark-theme .dropify-wrapper .dropify-preview {
+    background-color: #1a2224 !important;
+}
+
+html.dark-theme .dropify-wrapper .dropify-preview .dropify-infos {
+    background: rgba(7, 13, 14, 0.72);
+}
+
+html.dark-theme .dropify-wrapper:hover {
+    background-image: linear-gradient(transparent, rgba(255, 255, 255, 0.04));
+}
+
+html.dark-theme .ff_fileupload_wrap .ff_fileupload_dropzone,
+html.dark-theme .imageuploadify {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 2px dashed rgba(255, 255, 255, 0.4) !important;
+    color: #e4e5e6;
+}
+
+/* DataTables */
+html.dark-theme .dataTables_wrapper,
+html.dark-theme table.dataTable {
+    color: #e4e5e6;
+}
+
+html.dark-theme .dataTables_wrapper .dataTables_filter input,
+html.dark-theme .dataTables_wrapper .dataTables_length select,
+html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background-color: #12181a !important;
+    color: #e4e5e6 !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.dark-theme table.dataTable.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #e4e5e6;
+}
+
+html.dark-theme .table-hover > tbody > tr:hover > * {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e4e5e6;
+}
+
+/* Flatpickr / daterange */
+html.dark-theme .flatpickr-calendar {
+    background: #12181a;
+    color: #e4e5e6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+html.dark-theme .flatpickr-months,
+html.dark-theme .flatpickr-weekdays,
+html.dark-theme .flatpickr-days {
+    background: #12181a;
+}
+
+html.dark-theme .flatpickr-day {
+    color: #e4e5e6;
+}
+
+html.dark-theme .flatpickr-day:hover,
+html.dark-theme .flatpickr-day:focus {
+    background: #2a3236;
+    border-color: #2a3236;
+}
+
+html.dark-theme .daterangepicker {
+    background: #12181a;
+    color: #e4e5e6;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+html.dark-theme .daterangepicker .calendar-table {
+    background: #12181a;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.dark-theme .daterangepicker td.off,
+html.dark-theme .daterangepicker td.off.in-range,
+html.dark-theme .daterangepicker td.off.start-date,
+html.dark-theme .daterangepicker td.off.end-date {
+    background: #1a2224;
+    color: #6c757d;
+}
+
+/* Dashboard (hardcoded light cards) */
+html.dark-theme .dash-kpi {
+    background: #12181a;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+html.dark-theme .dash-shortcut {
+    background: #12181a;
+    color: #e4e5e6;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+html.dark-theme .dash-shortcut:hover {
+    background: #1a2224;
+    color: #fff;
+}
+
+html.dark-theme .dash-hero img {
+    background: #1a2224;
+}
+
+/* Branding preview */
+html.dark-theme .brand-preview-card {
+    background: linear-gradient(180deg, #1a2224 0%, #12181a 70%);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e4e5e6;
+}
+
+html.dark-theme .brand-preview-logo,
+html.dark-theme .brand-preview-favicon {
+    background: #1a2224;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* QR scanner box */
+html.dark-theme #divQrScanner #reader {
+    background: #12181a;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+html.dark-theme .menu-search-box {
+    background: #1a2224;
+}
+
+html.dark-theme .page-content .card,
+html.dark-theme .modal-content {
+    background-color: #12181a;
+    color: #e4e5e6;
+}
+
+html.dark-theme .modal-header,
+html.dark-theme .modal-footer {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark-theme .list-group-item {
+    background-color: #12181a;
+    color: #e4e5e6;
+    border-color: rgba(255, 255, 255, 0.12);
+}

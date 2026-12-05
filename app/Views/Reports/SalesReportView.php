@@ -1,0 +1,226 @@
+2<?php echo view('commFile/header'); ?>
+<?php echo view('commFile/navbar'); ?>
+
+<div class="page-wrapper">
+    <div class="page-content pt-0">
+        <div class="card">
+            <div class="card-header ">
+                <div class=" d-flex align-baseline justify-content-between">
+                    <h5 class="mb-0"> <?php echo  $userData->menuRemark; ?></h5>
+
+
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row" id='reportNavbar'>
+                    <div class="col col-lg-4">
+                    <input class="form-control digits" type="text" placeholder="Date Range" name="daterange">
+
+                    </div>
+                    <div class="col col-lg-2">
+                        <select class="form-select select2" id="selectShop" required>
+                            <?php
+                            if ($userData->userRole <= 2) {
+                                echo ' <option selected value="All">All</option>';
+                                if (!empty($shopData)) {
+                                    foreach ($shopData as $shop) {
+                                        echo '<option value="' . $shop->compId . '">' . $shop->compName . '</option>';
+                                    }
+                                }
+                            } else {
+                                echo '<option value="' . $userData->defaultShopId . '">' . $userData->compName . '</option>';
+                            } ?>
+
+
+                        </select>
+                    </div>
+                    <div class="col col-lg-2">
+                        <button type="submit" id="getReportBtn" class="btn btn-primary btn-sm m-1 searchBtn">Get <?php echo  $userData->menuRemark; ?></button>
+                    </div>
+                    <div class="col col-lg-2" id="reportOptions">
+                    </div>
+                    <div class="col col-lg-2" id="filterOptions">
+                    </div>
+                </div>
+                <hr style=" border-top: 1px solid #000000;">
+
+                <div class="table-responsive">
+                    <div id="example_wrapper" class="dataTables_wrapper dt-bootstrap5">
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+<?php echo view('commFile/footBar.php'); ?>
+<?php echo view('commFile/footer.php'); ?>
+<script src="assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+<script src="assets/plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    let spinner = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>`;
+
+
+
+
+    var d = new Date();
+    var month = d.getMonth() + 1;
+    var day = d.getDate();
+    var output = d.getFullYear() + '/' +
+        (('' + month).length < 2 ? '0' : '') + month + '/' +
+        (('' + day).length < 2 ? '0' : '') + day;
+
+    let startDate = output;
+    let endDate = output;
+    $(function() {
+        $('input[name="daterange"]').daterangepicker({
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+            },
+            "alwaysShowCalendars": true,
+            opens: 'left'
+        }, function(start, end, label) {
+            startDate = start.format('YYYY-MM-DD');
+            endDate = end.format('YYYY-MM-DD');
+            //  console.log("A new date selection was made: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
+        });
+    });
+
+
+    // get statement
+    let StatusArr, reportData;
+    $(document).on('click', "#getReportBtn", function(e) {
+        $('#getReportBtn').html(spinner).prop('disabled', true);
+
+        e.preventDefault()
+        let shopId = $('#selectShop').val();
+        $.ajax({
+            type: "post",
+            url: "getSalesReportAjax",
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
+            data: {
+                shopId: shopId,
+                startDate: startDate,
+                endDate: endDate,
+            },
+            dataType: "json",
+            success: function(data) {
+                $('#getReportBtn').html('Get <?php echo  $userData->menuRemark; ?>').prop('disabled', false);
+                StatusArr = data.proformaStatus;
+                reportData = data.reportData;
+                addStatusFilter(StatusArr);
+                loadReport(data.reportData)
+            },
+            error: function(xhr) {
+                var errorMessage = "Something is wrong, Error Code: " + xhr.status;
+                showNotification(errorMessage, 'danger')
+                $('#getReportBtn').html('Get <?php echo  $userData->menuRemark; ?>').prop('disabled', false);
+
+            }
+        });
+
+    })
+    function addStatusFilter(StatusArr) {
+        let output = '';
+        output += `<select class="form-select select2" id="selectStatus">
+                    <option value="All">All</option>`;
+        $.each(StatusArr, function(ind, val) {
+            output += `<option value="${ind}">${val}</option>`;
+        })
+        output += `</select>`;
+        $('#filterOptions').empty().append(output);
+    }
+    $(document).on('change','#selectStatus',function(){
+        let status = $(this).val();
+        if(status == 'All'){
+            data = reportData;
+        }else{
+            data = reportData.filter((val) => val.profo_status == status);
+        }
+        data.length > 0 ? loadReport(data) : '';
+        
+
+    })
+
+
+    function loadReport(data) {
+        $('#example_wrapper').empty();
+        var output = '';
+        output += `
+                   
+                   <div class="row">
+                       <div class="col-sm-12">
+                           <table id="example" class="table table-striped table-bordered dataTable" style="width: 100%;" role="grid" aria-describedby="example_info">
+                               <thead>
+                                   <tr role="row">
+                                       <th class="sorting_asc" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-sort="ascending" aria-label=">Sr No: activate to sort column descending" >Sr No </th>
+                                       <th class="sorting_asc" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Invoice No: activate to sort column descending" >Invoice No</th>
+                                       <th class="sorting_asc" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Invoice Date: activate to sort column descending" >Invoice Date</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label="Supplier: activate to sort column ascending" ">Supplier</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">No Of Items: activate to sort column ascending" >No Of Items</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">No Of Pcs: activate to sort column ascending" >No Of Pcs</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">Amount: activate to sort column ascending" >Amount</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">Amount Paid: activate to sort column ascending" >Amount Paid</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">Amount Balance: activate to sort column ascending" >Amount Balance</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label=">Added By: activate to sort column ascending" >Added By</th>
+                                       <th class="sorting" tabindex="0" aria-controls="example" rowspan="1" colspan="1" aria-label="Status: activate to sort column ascending"> Status</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+     `;
+
+        $.each(data, function(ind, val) {
+            let balance = parseFloat(val.profo_total) - parseFloat(val.totalRecAmount) || 0;
+
+            output += ` <tr>
+                <td>${ind+1}</td>
+                <td>${val.profo_no}</td>
+                <td>${val.profo_date}</td>
+                <td>${val.clientName}</td>
+                <td>${val.noOfItem}</td>
+                <td>${val.noOPcs}</td>
+                <td>${parseFloat(val.profo_total).toFixed(2)}</td>
+                <td>${parseFloat(val?.totalRecAmount || 0).toFixed(2)}</td>
+                <td>${balance.toFixed(2) || 0}</td>
+                <td>${val.addedName}</td>
+                <td>${StatusArr[val.profo_status]}</td>
+            </tr>`
+        })
+       
+        output += `
+                    </tbody>
+          `;
+        if (!data || data.length === 0) {
+            output = ` <div class="col-12 mt-2">
+                    <p> Data Not Found </p>
+               </div>`;
+        }
+        $('#example_wrapper').append(output);
+        
+    var table = $('#example').DataTable({
+        lengthChange: true,
+        buttons: ['copy', 'excel', 'pdf', 'print']
+    });
+    $('#reportOptions').empty();
+
+    table.buttons().container()
+        .appendTo('#reportOptions');
+
+    }
+    
+</script>
